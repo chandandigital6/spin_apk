@@ -1,15 +1,30 @@
 <?php
+
 use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\RoleController;
 use App\Http\Middleware\EnsureTeamMembership;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 use App\Http\Controllers\FrontendController;
+use App\Http\Controllers\BannerController;
+use App\Http\Controllers\GameController;
+
+Route::get(
+    '/',
+    [FrontendController::class, 'home']
+)->name('home');
+
+Route::get(
+    '/games',
+    [FrontendController::class, 'games']
+)->name('games.index');
+
+Route::get(
+    '/games/{game:slug}',
+    [FrontendController::class, 'show']
+)->name('games.show');
 
 
-Route::get('/', [FrontendController::class, 'home'])->name('home');
-Route::get('/games', [FrontendController::class, 'games'])->name('games.index');
-Route::get('/games/{slug}', [FrontendController::class, 'show'])->name('games.show');
 // Route::view('/', 'welcome', [
 //     'canRegister' => Features::enabled(Features::registration()),
 // ])->name('home');
@@ -19,6 +34,110 @@ Route::prefix('{current_team}')
     ->group(function () {
         Route::view('dashboard', 'dashboard')->name('dashboard');
     });
+
+
+
+
+// banner
+
+Route::middleware([
+    'auth',
+])->prefix('{current_team}')->group(function () {
+
+    Route::get(
+        '/banners',
+        [BannerController::class, 'index']
+    )->name('banners.index');
+
+    Route::get(
+        '/banners/create',
+        [BannerController::class, 'create']
+    )->name('banners.create');
+
+    Route::post(
+        '/banners',
+        [BannerController::class, 'store']
+    )->name('banners.store');
+
+    Route::get(
+        '/banners/{banner}/edit',
+        [BannerController::class, 'edit']
+    )->name('banners.edit');
+
+    Route::put(
+        '/banners/{banner}',
+        [BannerController::class, 'update']
+    )->name('banners.update');
+
+    Route::delete(
+        '/banners/{banner}',
+        [BannerController::class, 'destroy']
+    )->name('banners.destroy');
+
+    Route::post(
+        '/banners/{banner}/duplicate',
+        [BannerController::class, 'duplicate']
+    )->name('banners.duplicate');
+
+    Route::patch(
+        '/banners/{banner}/toggle-status',
+        [BannerController::class, 'toggleStatus']
+    )->name('banners.toggle-status');
+});
+
+
+
+
+
+// game
+
+Route::middleware('auth')
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+
+        Route::get(
+            '/games',
+            [GameController::class, 'index']
+        )->name('games.index');
+
+        Route::get(
+            '/games/create',
+            [GameController::class, 'create']
+        )->name('games.create');
+
+        Route::post(
+            '/games',
+            [GameController::class, 'store']
+        )->name('games.store');
+
+        Route::get(
+            '/games/{game}/edit',
+            [GameController::class, 'edit']
+        )->name('games.edit');
+
+        Route::put(
+            '/games/{game}',
+            [GameController::class, 'update']
+        )->name('games.update');
+
+        Route::delete(
+            '/games/{game}',
+            [GameController::class, 'destroy']
+        )->name('games.destroy');
+
+        Route::post(
+            '/games/{game}/duplicate',
+            [GameController::class, 'duplicate']
+        )->name('games.duplicate');
+
+        Route::patch(
+            '/games/{game}/toggle-status',
+            [GameController::class, 'toggleStatus']
+        )->name('games.toggle-status');
+    });
+
+    
 
 Route::middleware(['auth'])->group(function () {
     Route::resource('roles', RoleController::class);
@@ -30,7 +149,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('permissions/assign', [PermissionController::class, 'assign'])->name('permissions.assign');
     Route::post('permissions/store', [PermissionController::class, 'store'])->name('permissions.store');
     Route::delete('permissions/{permission}', [PermissionController::class, 'destroy'])->name('permissions.destroy');
- Route::get('/users', function () {
+    Route::get('/users', function () {
         return view('users.index');
     })->name('users.index');
 });
@@ -40,4 +159,4 @@ Route::middleware(['auth'])->group(function () {
         ->name('invitations.accept');
 });
 
-require __DIR__.'/settings.php';
+require __DIR__ . '/settings.php';
