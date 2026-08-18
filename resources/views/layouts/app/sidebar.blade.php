@@ -32,6 +32,16 @@
                     {{ __('Games') }}
                 </flux:sidebar.item>
 
+
+                <flux:sidebar.item icon="bolt" :href="route(
+                    'admin.player-activities.index'
+                )"
+                    :current="request()->routeIs(
+                            'admin.player-activities.*'
+                        )" wire:navigate>
+                    {{ __('Player Activities') }}
+                </flux:sidebar.item>
+
                 <flux:sidebar.item icon="users" :href="route('users.index')" :current="request()->routeIs('users.*')"
                     wire:navigate>
                     {{ __('Users') }}

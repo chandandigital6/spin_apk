@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Banner;
 use App\Models\Game;
 use Illuminate\Http\Request;
+use App\Models\PlayerActivity;
 
 class FrontendController extends Controller
 {
@@ -44,11 +45,27 @@ class FrontendController extends Controller
             ->orderBy('id')
             ->get();
 
+
+             /*
+    |--------------------------------------------------------------------------
+    | Player Activities
+    |--------------------------------------------------------------------------
+    */
+
+    $playerActivities =
+        PlayerActivity::query()
+            ->active()
+            ->orderBy('sort_order')
+            ->latest('occurred_at')
+            ->take(20)
+            ->get();
+
         return view(
             'frontend.home',
             compact(
                 'featuredGames',
-                'banners'
+                'banners',
+                'playerActivities'
             )
         );
     }

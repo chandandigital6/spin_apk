@@ -8,6 +8,8 @@ use Laravel\Fortify\Features;
 use App\Http\Controllers\FrontendController;
 use App\Http\Controllers\BannerController;
 use App\Http\Controllers\GameController;
+use App\Http\Controllers\PlayerActivityController;
+
 
 Route::get(
     '/',
@@ -143,6 +145,61 @@ Route::middleware('auth')
         )->name('games.toggle-status');
     });
 
+
+
+
+
+
+Route::middleware('auth')
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+
+        Route::get(
+            '/player-activities',
+            [PlayerActivityController::class, 'index']
+        )->name('player-activities.index');
+
+        Route::get(
+            '/player-activities/create',
+            [PlayerActivityController::class, 'create']
+        )->name('player-activities.create');
+
+        Route::post(
+            '/player-activities',
+            [PlayerActivityController::class, 'store']
+        )->name('player-activities.store');
+
+        Route::get(
+            '/player-activities/{playerActivity}/edit',
+            [PlayerActivityController::class, 'edit']
+        )->name('player-activities.edit');
+
+        Route::put(
+            '/player-activities/{playerActivity}',
+            [PlayerActivityController::class, 'update']
+        )->name('player-activities.update');
+
+        Route::post(
+            '/player-activities/{playerActivity}/duplicate',
+            [PlayerActivityController::class, 'duplicate']
+        )->name('player-activities.duplicate');
+
+        Route::patch(
+            '/player-activities/{playerActivity}/toggle-status',
+            [PlayerActivityController::class, 'toggleStatus']
+        )->name('player-activities.toggle-status');
+
+        Route::patch(
+            '/player-activities/{playerActivity}/toggle-online',
+            [PlayerActivityController::class, 'toggleOnline']
+        )->name('player-activities.toggle-online');
+
+        Route::delete(
+            '/player-activities/{playerActivity}',
+            [PlayerActivityController::class, 'destroy']
+        )->name('player-activities.destroy');
+    });
 
 
 Route::middleware(['auth'])->group(function () {
