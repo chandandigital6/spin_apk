@@ -24,6 +24,12 @@ Route::get(
     [FrontendController::class, 'show']
 )->name('games.show');
 
+Route::get('/terms-and-conditions', [FrontendController::class, 'terms'])
+    ->name('terms');
+
+Route::get('/privacy-policy', [FrontendController::class, 'privacy'])
+    ->name('privacy');
+
 
 // Route::view('/', 'welcome', [
 //     'canRegister' => Features::enabled(Features::registration()),
@@ -137,7 +143,7 @@ Route::middleware('auth')
         )->name('games.toggle-status');
     });
 
-    
+
 
 Route::middleware(['auth'])->group(function () {
     Route::resource('roles', RoleController::class);

@@ -18,6 +18,30 @@
         </div>
 
         <div>
+    <h3 class="font-black">
+        Legal
+    </h3>
+
+    <div class="mt-3 grid gap-2 text-sm text-white/45">
+
+        <a
+            href="{{ route('terms') }}"
+            class="hover:text-white"
+        >
+            Terms & Conditions
+        </a>
+
+        <a
+            href="{{ route('privacy') }}"
+            class="hover:text-white"
+        >
+            Privacy Policy
+        </a>
+
+    </div>
+</div>
+
+        <div>
             <h3 class="font-black">Customer Support</h3>
             <a href="https://t.me/spincrashapksupport" target="_blank" rel="noopener"
                class="mt-3 flex items-center gap-3 rounded-2xl border border-sky-400/15 bg-sky-400/[.07] p-3 transition hover:bg-sky-400/10">
